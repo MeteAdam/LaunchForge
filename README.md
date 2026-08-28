@@ -1,4 +1,4 @@
-# 🚀 LaunchForge — The Commercial Next.js 14 SaaS Starter Kit
+# LaunchForge — The Commercial Next.js 14 SaaS Starter Kit
 
 > **Launch your revenue-generating B2B SaaS in days, not months.**  
 > Built with Next.js 14 (App Router), TypeScript (Strict), NextAuth v5 (Auth.js), Prisma ORM (PostgreSQL), Dual Billing (Stripe + Lemon Squeezy), and Multi-Provider Atomic Token-Metered AI Streaming (Google Gemini / OpenAI / Anthropic).
@@ -15,7 +15,7 @@
 
 ---
 
-## ⚡ Why LaunchForge?
+## Why LaunchForge?
 
 Most SaaS boilerplates are either bloated monoliths filled with spaghetti code or lock you into recurring third-party fees. **LaunchForge is architected differently:**
 
@@ -65,7 +65,7 @@ LaunchForge/
 
 ---
 
-## 🚀 5-Minute Quickstart
+## 5-Minute Quickstart
 
 ### Step 1: Clone Repository & Install Dependencies
 ```bash
@@ -113,7 +113,7 @@ Open [http://localhost:3000](http://localhost:3000) to view your landing page or
 
 ---
 
-## 🤖 Switching AI Providers (Zero Code Change)
+## Multi-Provider AI Architecture
 
 LaunchForge dynamically loads provider SDKs based on `AI_PROVIDER`:
 
@@ -125,7 +125,7 @@ LaunchForge dynamically loads provider SDKs based on `AI_PROVIDER`:
 
 ---
 
-## 💳 Payment Webhook Idempotency & Security
+## 🛡️ Payment Webhook Idempotency & Security
 
 Stripe and Lemon Squeezy route handlers extract the raw request string (`await req.text()`) and verify signatures cryptographically before validating against the `WebhookEvent` database ledger:
 
@@ -147,7 +147,7 @@ if (existingEvent) {
 
 ---
 
-## 🚢 Deployment to Production (Vercel + Supabase/Neon)
+## Production Deployment (Vercel + Supabase/Neon)
 
 1. Push your repository to GitHub.
 2. Import the project into [Vercel](https://vercel.com).
@@ -157,7 +157,7 @@ if (existingEvent) {
 
 ---
 
-## 📄 License & Commercial Rights
+## License & Commercial Rights
 
 Purchasing LaunchForge grants you a **Commercial Lifetime License**:
 - ✅ Build unlimited personal and commercial client SaaS applications.
