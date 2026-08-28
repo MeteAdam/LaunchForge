@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 24% 10%;
+    --foreground: 210 40% 98%;
+    --card: 222 23% 14%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 23% 14%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 220 25% 16%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 25% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 220 25% 20%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 199 89% 60%;
+    --radius: 1.125rem;
+  }
+
+  * {
+    @apply border-border selection:bg-sky-500/20 selection:text-sky-200;
+  }
+
+  body {
+    @apply bg-canvas text-foreground antialiased font-sans min-h-screen;
+    background-color: #13161f;
+    background-image: 
+      radial-gradient(ellipse at 50% 0%, rgba(30, 41, 59, 0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(20, 26, 38, 0.5) 0%, transparent 50%);
+  }
+}
+
+/* Custom Sleek Tactile Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(19, 22, 31, 0.6);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.32);
+}
+
+/* Neomorphic Utility Classes */
+.neomorph-card {
+  background-color: #1a1e2a;
+  box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.5), -6px -6px 18px rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.neomorph-card-hover {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neomorph-card-hover:hover {
+  box-shadow: 8px 8px 24px rgba(0, 0, 0, 0.6), -8px -8px 24px rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.neomorph-input {
+  background-color: #181c26;
+  box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.5), inset -3px -3px 8px rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.neomorph-btn-primary {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.4), -2px -2px 8px rgba(255, 255, 255, 0.1);
+  transition: all 0.18s ease-out;
+}
+
+.neomorph-btn-primary:active {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.5), inset -2px -2px 6px rgba(255, 255, 255, 0.15);
+  transform: translateY(1px);
+}
+
+.neomorph-btn-secondary {
+  background-color: #1a1e2a;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.45), -4px -4px 12px rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.18s ease-out;
+}
+
+.neomorph-btn-secondary:hover {
+  background-color: #212635;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.neomorph-btn-secondary:active {
+  box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.55), inset -3px -3px 8px rgba(255, 255, 255, 0.025);
+  transform: translateY(1px);
+}
