@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     const model = getAIModel();
 
     // 3. Stream LLM Generation
-    const result = streamText({
+    const result = await streamText({
       model,
       system:
         "You are LaunchForge AI Copilot, a high-performance software engineering and SaaS product assistant. Provide clean, well-formatted markdown responses.",

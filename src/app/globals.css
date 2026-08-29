@@ -4,38 +4,57 @@
 
 @layer base {
   :root {
-    --background: 222 24% 10%;
+    --background: 224 25% 9%;
     --foreground: 210 40% 98%;
-    --card: 222 23% 14%;
+    --card: 223 26% 14%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 23% 14%;
+    --popover: 223 26% 14%;
     --popover-foreground: 210 40% 98%;
     --primary: 199 89% 60%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 220 25% 16%;
+    --primary-foreground: 224 45% 10%;
+    --secondary: 222 27% 16%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 220 25% 16%;
+    --muted: 222 27% 16%;
     --muted-foreground: 215 20% 65%;
-    --accent: 220 25% 20%;
+    --accent: 222 27% 19%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 220 20% 18%;
-    --input: 220 20% 18%;
+    --border: 222 20% 18%;
+    --input: 222 20% 18%;
     --ring: 199 89% 60%;
-    --radius: 1.125rem;
+    --radius: 1.25rem;
   }
 
   * {
     @apply border-border selection:bg-sky-500/20 selection:text-sky-200;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-canvas text-foreground antialiased font-sans min-h-screen;
-    background-color: #13161f;
+    @apply bg-canvas text-foreground antialiased font-sans min-h-screen relative overflow-x-hidden;
+    background-color: #11141d;
     background-image: 
-      radial-gradient(ellipse at 50% 0%, rgba(30, 41, 59, 0.35) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 100%, rgba(20, 26, 38, 0.5) 0%, transparent 50%);
+      radial-gradient(ellipse at 50% 0%, rgba(38, 52, 77, 0.28) 0%, transparent 60%),
+      radial-gradient(ellipse at 85% 50%, rgba(20, 26, 38, 0.4) 0%, transparent 55%),
+      radial-gradient(ellipse at 15% 90%, rgba(26, 35, 52, 0.35) 0%, transparent 50%);
+  }
+
+  /* Subtle physical matte noise texture */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.022;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 }
 
@@ -46,7 +65,7 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(19, 22, 31, 0.6);
+  background: rgba(17, 20, 29, 0.7);
   border-radius: 9999px;
 }
 
@@ -61,50 +80,104 @@
 
 /* Neomorphic Utility Classes */
 .neomorph-card {
-  background-color: #1a1e2a;
-  box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.5), -6px -6px 18px rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #1a1f2c;
+  box-shadow: 8px 8px 22px rgba(0, 0, 0, 0.55), -8px -8px 22px rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1.25rem;
 }
 
 .neomorph-card-hover {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
 }
 
 .neomorph-card-hover:hover {
-  box-shadow: 8px 8px 24px rgba(0, 0, 0, 0.6), -8px -8px 24px rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 12px 12px 28px rgba(0, 0, 0, 0.65), -10px -10px 26px rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .neomorph-input {
-  background-color: #181c26;
-  box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.5), inset -3px -3px 8px rgba(255, 255, 255, 0.03);
+  background-color: #161a25;
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.6), inset -3px -3px 10px rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.neomorph-input:focus {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.7), inset -3px -3px 10px rgba(255, 255, 255, 0.04), 0 0 0 2px rgba(56, 189, 248, 0.15);
+}
+
+.neomorph-well {
+  background-color: #141722;
+  box-shadow: inset 5px 5px 12px rgba(0, 0, 0, 0.65), inset -4px -4px 10px rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.neomorph-pill {
+  background: #1e2434;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.45), -4px -4px 12px rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Tactile Physical Button Styles */
 .neomorph-btn-primary {
   background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.4), -2px -2px 8px rgba(255, 255, 255, 0.1);
-  transition: all 0.18s ease-out;
+  box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.45), -3px -3px 10px rgba(255, 255, 255, 0.15);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neomorph-btn-primary:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #0369a1 100%);
+  transform: translateY(-1px);
+  box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.55), -4px -4px 12px rgba(255, 255, 255, 0.2);
 }
 
 .neomorph-btn-primary:active {
-  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.5), inset -2px -2px 6px rgba(255, 255, 255, 0.15);
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.6), inset -2px -2px 6px rgba(255, 255, 255, 0.2);
   transform: translateY(1px);
 }
 
 .neomorph-btn-secondary {
-  background-color: #1a1e2a;
-  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.45), -4px -4px 12px rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.18s ease-out;
+  background-color: #1e2434;
+  box-shadow: 5px 5px 14px rgba(0, 0, 0, 0.5), -4px -4px 12px rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .neomorph-btn-secondary:hover {
-  background-color: #212635;
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #242c3f;
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+  box-shadow: 7px 7px 18px rgba(0, 0, 0, 0.55), -5px -5px 14px rgba(255, 255, 255, 0.05);
 }
 
 .neomorph-btn-secondary:active {
-  box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.55), inset -3px -3px 8px rgba(255, 255, 255, 0.025);
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.65), inset -3px -3px 8px rgba(255, 255, 255, 0.03);
   transform: translateY(1px);
+}
+
+/* Dynamic Spotlight Wrapper */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  top: var(--mouse-y, -1000px);
+  left: var(--mouse-x, -1000px);
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+  border-radius: 9999px;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
 }

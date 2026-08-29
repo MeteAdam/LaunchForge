@@ -43,10 +43,10 @@ export const authConfig: NextAuthConfig = {
     },
     session({ session, token }) {
       if (token && session.user) {
-        session.user.id = token.id;
-        session.user.role = token.role;
-        session.user.activeTeamId = token.activeTeamId;
-        session.user.activeTeamRole = token.activeTeamRole;
+        session.user.id = token.id as string;
+        session.user.role = token.role as any;
+        session.user.activeTeamId = token.activeTeamId as string | undefined;
+        session.user.activeTeamRole = token.activeTeamRole as any;
       }
       return session;
     },

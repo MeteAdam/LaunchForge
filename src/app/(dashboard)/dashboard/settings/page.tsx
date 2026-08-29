@@ -65,7 +65,7 @@ export default async function DashboardSettingsPage() {
         </div>
 
         <div className="space-y-3">
-          {user?.memberships.map((m) => (
+          {user?.memberships.map((m: any) => (
             <div
               key={m.id}
               className="flex items-center justify-between p-3.5 rounded-xl bg-surfaceElevated border border-white/5 text-xs"

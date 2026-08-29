@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
     "lint": "next lint",
     "db:generate": "prisma generate",
@@ -32,6 +33,7 @@
     "ai": "^3.2.20",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "framer-motion": "^13.1.1",
     "lucide-react": "^0.408.0",
     "next": "^14.2.5",
     "next-auth": "^5.0.0-beta.19",
